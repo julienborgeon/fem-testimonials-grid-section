@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@font-face {
+  font-display: swap;
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 500;
+  src: url("/fonts/barlow-semi-condensed-v15-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  src: url("/fonts/barlow-semi-condensed-v15-latin-600.woff2") format("woff2");
+}
+
+@theme {
+  --color-purple-50: hsl(260, 100%, 95%);
+  --color-purple-300: hsl(264, 82%, 80%);
+  --color-purple-500: hsl(263, 55%, 52%);
+  --color-grey-100: hsl(214, 17%, 92%);
+  --color-grey-200: hsl(0, 0%, 81%);
+  --color-grey-400: hsl(224, 10%, 45%);
+  --color-grey-500: hsl(217, 19%, 35%);
+  --color-dark-blue: hsl(219, 29%, 14%);
+  --color-black: hsl(0, 0%, 7%);
+
+  --font-sans:
+    "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-barlow: "Barlow Semi Condensed", var(--font-sans);
+}
+
+@layer components {
+  .focus-ring {
+    @apply focus-visible:ring-offset-dark-blue focus-visible:ring-4 focus-visible:ring-purple-300 focus-visible:ring-offset-2 focus-visible:outline-none;
+  }
+
+  .link {
+    @apply decoration-dark-blue underline decoration-1 underline-offset-2 transition-all duration-200 ease-out;
+    text-decoration-skip-ink: auto;
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      @apply text-black decoration-purple-500 underline-offset-4;
+    }
+  }
+}
+
+@layer utilities {
+  .shadow-xl {
+    --tw-shadow:
+      0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      35px 30px 20px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  font-synthesis-weight: none;
+}
+
+body {
+  background: var(--color-grey-100);
+  color: var(--color-dark-blue);
+}
+
+svg,
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
